@@ -1,0 +1,21 @@
+services:
+  postgres:
+    image: postgres:16
+    container_name: siapkredit-postgres
+    environment:
+      POSTGRES_USER: siapkredit
+      POSTGRES_PASSWORD: siapkredit
+      POSTGRES_DB: siapkredit
+    ports:
+      # Defaults to 5432. Set POSTGRES_PORT in a root .env if 5432 is already taken locally.
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - siapkredit_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U siapkredit -d siapkredit"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  siapkredit_pgdata:

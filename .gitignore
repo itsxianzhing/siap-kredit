@@ -1,0 +1,37 @@
+# Rust
+backend/target/
+**/*.rs.bk
+
+# Node / frontend
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+*.tsbuildinfo
+
+# Env and secrets
+.env
+.env.*
+!.env.example
+backend/.env
+backend/.env.*
+!backend/.env.example
+
+# Uploaded files (keep the folder via .gitkeep)
+backend/uploads/*
+!backend/uploads/.gitkeep
+
+# Database data / dumps
+pgdata/
+*.sql.bak
+*.dump
+
+# Logs
+*.log
+logs/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json
